@@ -9,10 +9,10 @@
   xmlns:virtualization="http://schemas.microsoft.com/appx/manifest/virtualization/windows10"
   IgnorableNamespaces="uap uap3 uap4 desktop rescap virtualization">
 
-  <Identity Name="Scarlett" Publisher="CN=ScarlettDev" Version="0.2.9.3" />
+  <Identity Name="ScarlettProTest" Publisher="CN=ScarlettDev" Version="0.2.9.3" />
 
   <Properties>
-    <DisplayName>Scarlett</DisplayName>
+    <DisplayName>Scarlett Test</DisplayName>
     <PublisherDisplayName>Scarlett</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <!-- Windows keeps a packaged app's registry writes in a private copy. The Game Bar key is written for real, so
@@ -47,7 +47,7 @@
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="Scarlett"
+        DisplayName="Scarlett Test"
         Description="A console-style launcher for Windows handhelds and living-room PCs."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
@@ -58,53 +58,11 @@
 
       <Extensions>
         <desktop:Extension Category="windows.startupTask" Executable="Scarlett.exe" EntryPoint="Windows.FullTrustApplication">
-          <desktop:StartupTask TaskId="ScarlettStartup" Enabled="false" DisplayName="Scarlett" />
+          <desktop:StartupTask TaskId="ScarlettStartup" Enabled="false" DisplayName="Scarlett Test" />
         </desktop:Extension>
-        <!-- Offered as a home app under Settings → Gaming → Xbox mode. -->
-        <uap3:Extension Category="windows.appExtension">
-          <uap3:AppExtension Name="windows.gamingApp" Id="App" PublicFolder="Public"
-            DisplayName="Scarlett" Description="Scarlett home screen for Xbox mode." />
-        </uap3:Extension>
-        <!-- Offered as a lighting app under Settings → Personalization → Dynamic Lighting → Background light control,
-             so Scarlett can keep the stick lights of an Ally whose controller Windows drives while a game is in front. -->
-        <uap3:Extension Category="windows.appExtension">
-          <uap3:AppExtension Name="com.microsoft.windows.lighting" Id="Lighting" PublicFolder="Public" DisplayName="Scarlett" />
-        </uap3:Extension>
-        <!-- scarlett:// opens Scarlett where it is (no switch to Xbox mode). -->
-        <uap:Extension Category="windows.protocol">
-          <uap:Protocol Name="scarlett" />
-        </uap:Extension>
-        <!-- Opening a theme package from File Explorer starts or shows Scarlett and hands it the file to import
-             (docs/theme-packages.md, section 2). -->
-        <uap:Extension Category="windows.fileTypeAssociation">
-          <uap:FileTypeAssociation Name="scarlett-theme">
-            <uap:DisplayName>Scarlett theme</uap:DisplayName>
-            <uap:SupportedFileTypes>
-              <uap:FileType>.scarlett-theme</uap:FileType>
-            </uap:SupportedFileTypes>
-          </uap:FileTypeAssociation>
-        </uap:Extension>
-        <!-- And a plugin package (docs/plugins.md): its import page, which says what it may do before it is installed. -->
-        <uap:Extension Category="windows.fileTypeAssociation">
-          <uap:FileTypeAssociation Name="scarlett-plugin">
-            <uap:DisplayName>Scarlett plugin</uap:DisplayName>
-            <uap:SupportedFileTypes>
-              <uap:FileType>.scarlett-plugin</uap:FileType>
-            </uap:SupportedFileTypes>
-          </uap:FileTypeAssociation>
-        </uap:Extension>
       </Extensions>
     </Application>
   </Applications>
-
-  <Extensions>
-    <!-- Shared with the Scarlett Command Center widget (same publisher): state and commands. -->
-    <Extension Category="windows.publisherCacheFolders">
-      <PublisherCacheFolders>
-        <Folder Name="ScarlettShared" />
-      </PublisherCacheFolders>
-    </Extension>
-  </Extensions>
 
   <Capabilities>
     <!-- Launches games, stores and tools. -->
@@ -116,7 +74,6 @@
     <!-- Lets the registry keys and the Lossless Scaling folder above be written outside the app's private copies. -->
     <rescap:Capability Name="unvirtualizedResources" />
     <!-- Allowed to be the Xbox mode home app. -->
-    <uap4:CustomCapability Name="Microsoft.appCategory.gamingHome_8wekyb3d8bbwe" />
     <!-- Wi-Fi networks and Bluetooth devices: Settings → Connections and the living room's Quick settings. -->
     <DeviceCapability Name="wiFiControl" />
     <DeviceCapability Name="bluetooth" />

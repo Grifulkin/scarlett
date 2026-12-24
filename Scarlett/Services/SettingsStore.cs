@@ -23,7 +23,11 @@ namespace Scarlett.Services
                 if (_data != null) return _data;
                 _data = SafeFile.Read(PathOnDisk, text => JsonSerializer.Deserialize(text, ScarlettJsonContext.Default.ScarlettSettingsData));
                 bool hasSettings = _data != null;
-                _data ??= new ScarlettSettingsData();
+                _data ??= new ScarlettSettingsData // test copy: set up, Scarlett not in control of performance
+                {
+                    OnboardingCompleted = true, WelcomeTourCompleted = true, LastSeenVersion = "0.2.9.3", DeviceProfile = "RC71L",
+                    SwitchProHomeMenu = true,
+                };
                 SettingsUpgrade.Run(_data, hasSettings, AllyModel.Current, () => LegionModel.Current != null,
                     () => Extensions.ActiveTheme.Store.SelectedId, (_, note) =>
                     {

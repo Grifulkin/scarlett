@@ -1,0 +1,23 @@
+# Temporary: a test copy of the app to try on a device.
+name: Ally test
+on:
+  push:
+    branches: [ally-test]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - uses: microsoft/setup-msbuild@v2
+      - run: msbuild Scarlett\Scarlett.csproj /restore /m /v:minimal /nologo /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scarlett-ally-test
+          path: Scarlett/bin/x64/Release/net9.0-windows10.0.26100.0/win-x64
+          retention-days: 1
+          if-no-files-found: error
