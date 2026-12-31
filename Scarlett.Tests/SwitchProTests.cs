@@ -155,5 +155,37 @@ namespace Scarlett.Tests
         [InlineData(@"\\?\HID#VID_045E&PID_028E&IG_00#8&859f50c&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}", false)]
         [InlineData("", false)]
         public void ItIsKnownByItsPath(string path, bool expected) => Assert.Equal(expected, SwitchPro.IsPath(path));
+
+        [Theory]
+        [InlineData("30-95-40-00-30-00-00-F8-7F-00-F8-7F-00", true)]
+        [InlineData("30-95-40-00-10-00-00-F8-7F-00-F8-7F-00", false)] // Home alone
+        [InlineData("30-95-40-00-20-00-00-F8-7F-00-F8-7F-00", false)] // Capture alone
+        [InlineData("3F-00-30-08-30-00-00-F8-7F-00-F8-7F-00", false)] // the simple report
+        [InlineData("", false)]
+        public void HomeWithCaptureNeedsBoth(string report, bool expected) =>
+            Assert.Equal(expected, SwitchPro.HomeWithCapture(report.Length == 0 ? [] : Convert.FromHexString(report.Replace("-", ""))));
+
+        // Each step: h Home down, b both down, - neither; 50 ms apart, as MainWindow polls.
+        [Theory]
+        [InlineData("-h-", "..T")]
+        [InlineData("-hbbh--", "..C....")]    // Home first; letting go is no tap
+        [InlineData("-b-", ".C.")]
+        [InlineData("-b-h-", ".C..T")]        // the next press counts again
+        [InlineData("-b-b-", ".C.C.")]
+        [InlineData("-bhbh-", ".C....")]      // Capture again while Home stays down
+        [InlineData("bb-h-", "....T")]        // down already when watching starts
+        [InlineData("-hhhhhhhhhhhh-", "..............")] // held too long for a tap
+        [InlineData("-hhhhhhhhhhhhb-", ".............C.")]
+        public void HomeIsATapOrGoesWithCapture(string steps, string expected)
+        {
+            var shortcut = new HomeButtonShortcut();
+            var seen = new System.Text.StringBuilder();
+            for (int i = 0; i < steps.Length; i++)
+                seen.Append(shortcut.Poll(steps[i] == 'h', steps[i] == 'b', 1000 + i * 50) switch
+                {
+                    HomeGesture.Tap => 'T', HomeGesture.WithCapture => 'C', _ => '.',
+                });
+            Assert.Equal(expected, seen.ToString());
+        }
     }
 }

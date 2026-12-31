@@ -9356,7 +9356,7 @@ Menu · M    View · V</value>
     <comment>ControllerPages.OtherControllers.cs — row label</comment>
   </data>
   <data name="SwitchProHomeButtonDescription" xml:space="preserve">
-    <value>Una pressione in un gioco apre il menu di Scarlett e un'altra lo chiude. Sopra qualsiasi altra cosa si apre Quick access.</value>
+    <value>Una pressione in un gioco apre il menu di Scarlett e un'altra lo chiude. Sopra qualsiasi altra cosa si apre Quick access. Home e Cattura (il tasto quadrato) insieme aprono Visualizzazione attività.</value>
     <comment>ControllerPages.OtherControllers.cs — what the choice does</comment>
   </data>
   <data name="SwitchProHomeButtonNote" xml:space="preserve">

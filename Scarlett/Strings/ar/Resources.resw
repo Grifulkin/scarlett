@@ -9224,7 +9224,7 @@ X / Y · X / Y
     <comment>ControllerPages.OtherControllers.cs — row label</comment>
   </data>
   <data name="SwitchProHomeButtonDescription" xml:space="preserve">
-    <value>ضغطة أثناء اللعب تفتح قائمة Scarlett، وضغطة أخرى تغلقها. وفوق أي شيء آخر، يُفتح الوصول السريع.</value>
+    <value>ضغطة أثناء اللعب تفتح قائمة Scarlett، وضغطة أخرى تغلقها. وفوق أي شيء آخر، يُفتح الوصول السريع. ويفتح الضغط على Home وزر الالتقاط (الزر المربع) معًا عرض المهام.</value>
     <comment>ControllerPages.OtherControllers.cs — what the choice does</comment>
   </data>
   <data name="SwitchProHomeButtonNote" xml:space="preserve">

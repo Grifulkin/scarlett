@@ -50,6 +50,42 @@ namespace Scarlett.Services
         }
     }
 
+    /// <summary>What <see cref="HomeButtonShortcut"/> saw on a poll.</summary>
+    internal enum HomeGesture { None, Tap, WithCapture }
+
+    /// <summary>
+    /// A Switch Pro Controller's Home button: a tap when it is let go after a short press, or Home and Capture as soon as
+    /// both are down, in either order. That press of Home is used up then, so letting it go is no tap.
+    /// </summary>
+    internal sealed class HomeButtonShortcut
+    {
+        private readonly ControllerTapShortcut _tap = new();
+        private bool _armed, _used;
+
+        internal void Reset()
+        {
+            _tap.Reset();
+            _armed = _used = false;
+        }
+
+        internal HomeGesture Poll(bool home, bool withCapture, long now)
+        {
+            home |= withCapture; // a report may come between reading the two
+            if (withCapture && _armed && !_used)
+            {
+                _tap.Reset();
+                _used = true;
+                return HomeGesture.WithCapture;
+            }
+            if (!home)
+            {
+                _armed = true;
+                _used = false;
+            }
+            return _tap.Poll(home, now) ? HomeGesture.Tap : HomeGesture.None;
+        }
+    }
+
     /// <summary>What <see cref="ControllerPressOrHold"/> saw on a poll.</summary>
     internal enum ButtonGesture { None, Tap, Hold }
 

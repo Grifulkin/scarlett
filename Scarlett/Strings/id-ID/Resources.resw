@@ -9050,7 +9050,7 @@
     <comment>ControllerPages.OtherControllers.cs — row label</comment>
   </data>
   <data name="SwitchProHomeButtonDescription" xml:space="preserve">
-    <value>Satu ketukan dalam game membuka menu Scarlett, dan satu ketukan lagi menutupnya. Di atas hal lain, Quick access terbuka.</value>
+    <value>Satu ketukan dalam game membuka menu Scarlett, dan satu ketukan lagi menutupnya. Di atas hal lain, Quick access terbuka. Home dan Capture (tombol persegi) bersamaan membuka Task View.</value>
     <comment>ControllerPages.OtherControllers.cs — what the choice does</comment>
   </data>
   <data name="SwitchProHomeButtonNote" xml:space="preserve">

@@ -29,8 +29,9 @@ release tags are `v<version>` (for example `v0.1.0`), which the in-app update ch
   [ofirlik](https://github.com/ofirlik).
 - **A Switch Pro Controller has a page of its own in Settings.** While one is connected, it is under Settings → Controller →
   Adjust → Other controllers. **Button layout** can go by where the buttons sit, as on an Xbox controller, instead of by their
-  letters: the lower button chooses and the right one goes back. **Home button** can open Scarlett's menu. Steam opens its own
-  menu on the same press; turning off the Steam overlay in the game's properties stops that. Games and Steam keep their own layout.
+  letters: the lower button chooses and the right one goes back. **Home button** can open Scarlett's menu, and
+  Windows' Task View when pressed together with Capture (the square button). Steam opens its own menu on Home too; turning off
+  the Steam overlay in the game's properties stops that. Games and Steam keep their own layout.
 
 ## 0.2.9.3 (2026-12-31)
 

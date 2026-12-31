@@ -94,7 +94,7 @@ namespace Scarlett.Services
 
         // A Switch Pro Controller's Home button, while it opens Scarlett's menu (MainWindow.UpdateHomeButton).
         private static volatile bool _homeInput;
-        private static int _homeDown, _homePressed;
+        private static int _homeDown, _homePressed, _homeCapturePressed;
 
         internal static void SetHomeButtonWatch(bool on)
         {
@@ -107,10 +107,14 @@ namespace Scarlett.Services
         {
             Volatile.Write(ref _homeDown, 0);
             Interlocked.Exchange(ref _homePressed, 0);
+            Interlocked.Exchange(ref _homeCapturePressed, 0);
         }
 
         /// <summary>Home is down, or was pressed and let go since this was last read, as <see cref="ReadXboxButton"/>.</summary>
         internal static bool ReadHomeButton() => Interlocked.Exchange(ref _homePressed, 0) != 0 | Volatile.Read(ref _homeDown) != 0;
+
+        /// <summary>Home and Capture were down together since the last call.</summary>
+        internal static bool TakeHomeWithCapture() => Interlocked.Exchange(ref _homeCapturePressed, 0) != 0;
 
         internal static void SetRawProbe(bool on)
         {
@@ -292,7 +296,10 @@ namespace Scarlett.Services
             if (_homeInput && device.IsSwitchPro)
             {
                 for (int i = 0; i < reports.Count; i++)
+                {
                     if (SwitchPro.HomeDown(reports[i])) Interlocked.Exchange(ref _homePressed, 1);
+                    if (SwitchPro.HomeWithCapture(reports[i])) Interlocked.Exchange(ref _homeCapturePressed, 1);
+                }
                 Volatile.Write(ref _homeDown, SwitchPro.HomeDown(reports.Latest) ? 1 : 0);
             }
             // The latest report is the last one in the batch.
