@@ -96,7 +96,7 @@ namespace Scarlett
             GpuPriority.Raise();
             UpdateCheck.CleanUpInstallers();
 
-            bool devSkip = !inXboxMode; // test copy: never switches to Xbox mode
+            bool devSkip = !inXboxMode && !_openedFromLink && (DevLoopSkipsXboxMode() || DevPreview.Active);
             SkippedXboxMode = devSkip;
             if (!SettingsStore.Data.OnboardingCompleted)
             {

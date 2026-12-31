@@ -60,6 +60,11 @@
         <desktop:Extension Category="windows.startupTask" Executable="Scarlett.exe" EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="ScarlettStartup" Enabled="false" DisplayName="Scarlett Test" />
         </desktop:Extension>
+        <!-- Offered as a home app under Settings → Gaming → Xbox mode. -->
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="windows.gamingApp" Id="App" PublicFolder="Public"
+            DisplayName="Scarlett Test" Description="Scarlett Test home screen for Xbox mode." />
+        </uap3:Extension>
       </Extensions>
     </Application>
   </Applications>
@@ -74,6 +79,7 @@
     <!-- Lets the registry keys and the Lossless Scaling folder above be written outside the app's private copies. -->
     <rescap:Capability Name="unvirtualizedResources" />
     <!-- Allowed to be the Xbox mode home app. -->
+    <uap4:CustomCapability Name="Microsoft.appCategory.gamingHome_8wekyb3d8bbwe" />
     <!-- Wi-Fi networks and Bluetooth devices: Settings → Connections and the living room's Quick settings. -->
     <DeviceCapability Name="wiFiControl" />
     <DeviceCapability Name="bluetooth" />
