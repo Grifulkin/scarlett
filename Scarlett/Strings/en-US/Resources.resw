@@ -9316,7 +9316,7 @@
     <comment>ControllerPages.OtherControllers.cs — row label</comment>
   </data>
   <data name="SwitchProHomeButtonDescription" xml:space="preserve">
-    <value>A tap in a game opens Scarlett's menu, and another closes it. Over anything else, Quick access opens.</value>
+    <value>A tap in a game opens Scarlett's menu, and another closes it. Over anything else, Quick access opens. Home and Capture (the square button) together open Task View.</value>
     <comment>ControllerPages.OtherControllers.cs — what the choice does</comment>
   </data>
   <data name="SwitchProHomeButtonNote" xml:space="preserve">

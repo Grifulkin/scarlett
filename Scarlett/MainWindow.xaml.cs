@@ -76,7 +76,7 @@ namespace Scarlett
         private string? _xboxContextGame;
         // A Switch Pro Controller's Home button while it opens the menu (see UpdateHomeButton).
         private readonly DispatcherQueueTimer _homeButtonPoll;
-        private readonly ControllerTapShortcut _homeTap = new();
+        private readonly HomeButtonShortcut _homeTap = new();
         private bool _shuttingDown;
         private bool _menuOpening;
         private bool _leaving;
@@ -1397,11 +1397,21 @@ namespace Scarlett
             DebugLogger.Log($"[Input] Switch Pro Controller's Home button: {(watch ? "watched" : "not watched")}");
         }
 
-        /// <summary>Every 50 ms while Home is watched: a tap does what a device button set to Scarlett's menu does.</summary>
+        /// <summary>
+        /// Every 50 ms while Home is watched: a tap does what a device button set to Scarlett's menu does, and Home with
+        /// Capture opens Task View as a hold shortcut does.
+        /// </summary>
         private void PollHomeButton()
         {
-            if (_shuttingDown || !_homeTap.Poll(BackgroundGamepad.ReadHomeButton(), Environment.TickCount64)) return;
-            if (Services.Sleep.SleepCoordinator.Active) return;
+            if (_shuttingDown) return;
+            var gesture = _homeTap.Poll(BackgroundGamepad.ReadHomeButton(), BackgroundGamepad.TakeHomeWithCapture(), Environment.TickCount64);
+            if (gesture == HomeGesture.None || Services.Sleep.SleepCoordinator.Active) return;
+            if (gesture == HomeGesture.WithCapture)
+            {
+                DebugLogger.Log("[Input] Switch Pro Controller's Home and Capture buttons: Task View");
+                RunHoldAction(HoldShortcuts.TaskView);
+                return;
+            }
             DebugLogger.Log("[Input] Switch Pro Controller's Home button tap: menu");
             PointerHider.ControllerUsed(); // the menu opened with the controller shows no mouse pointer
             HandleMenuRequest(quickMenuOutside: true);

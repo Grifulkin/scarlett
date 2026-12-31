@@ -54,6 +54,9 @@ namespace Scarlett.Services
         internal static bool HomeDown(ReadOnlySpan<byte> report) =>
             report.Length >= 12 && report[0] is (0x21 or 0x30 or 0x31) && (report[4] & 0x10) != 0;
 
+        /// <summary>Whether a full report shows Home and Capture (the square button) down together.</summary>
+        internal static bool HomeWithCapture(ReadOnlySpan<byte> report) => HomeDown(report) && (report[4] & 0x20) != 0;
+
         /// <summary>
         /// The layout to read a report with: the one the player wants, but not while A, B, X or Y is down. The press that
         /// changes the setting would turn into another button under the finger, and that one would count as a new press.

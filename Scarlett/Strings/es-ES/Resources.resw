@@ -3442,7 +3442,7 @@
     <comment>ControllerPages.OtherControllers.cs — row label</comment>
   </data>
   <data name="SwitchProHomeButtonDescription" xml:space="preserve">
-    <value>Una pulsación en un juego abre el menú de Scarlett y otra lo cierra. Sobre cualquier otra cosa, se abre Quick access.</value>
+    <value>Una pulsación en un juego abre el menú de Scarlett y otra lo cierra. Sobre cualquier otra cosa, se abre Quick access. Home y Captura (el botón cuadrado) a la vez abren Vista de tareas.</value>
     <comment>ControllerPages.OtherControllers.cs — what the choice does</comment>
   </data>
   <data name="SwitchProHomeButtonNote" xml:space="preserve">

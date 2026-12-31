@@ -9336,7 +9336,7 @@ Menu · M    View · V</value>
     <comment>ControllerPages.OtherControllers.cs — row label</comment>
   </data>
   <data name="SwitchProHomeButtonDescription" xml:space="preserve">
-    <value>Нажатие в игре открывает меню Scarlett, ещё одно закрывает его. Поверх всего остального открывается быстрый доступ.</value>
+    <value>Нажатие в игре открывает меню Scarlett, ещё одно закрывает его. Поверх всего остального открывается быстрый доступ. Home и кнопка захвата (квадратная), нажатые вместе, открывают представление задач.</value>
     <comment>ControllerPages.OtherControllers.cs — what the choice does</comment>
   </data>
   <data name="SwitchProHomeButtonNote" xml:space="preserve">
